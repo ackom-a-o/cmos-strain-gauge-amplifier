@@ -70,11 +70,43 @@ In the assembled amplifier, we increased Q5 and Q8 from **2/0.4 µm to 4/0.8 µm
 
 The shared bias voltage also affects Q7 and the second-stage operating point. We will return to that interaction in the second-stage update.
 
+## Differential input stage
+
+### Turning a voltage difference into a current change
+
+PMOS transistors Q1 and Q2 form the input pair. Q1 receives `V−`, Q2 receives `V+`, and Q5 supplies their shared bias current. A small difference between the gate voltages redistributes current between the two branches. This behaviour is called **current steering**.
+
+The NMOS mirror Q3–Q4 acts as the active load. It combines the branch-current changes at the first-stage output, `VX`, where the drains of Q2 and Q4 meet. That voltage drives the second gain stage.
+
+### Standalone DC sweep
+
+We tested the first stage with its baseline dimensions and bias, holding the input common-mode voltage at **0.4 V** and sweeping `VDIFF = V+ − V−` from **−10 mV to +10 mV**.
+
+Three saved readings near balance were:
+
+| Differential input, VDIFF | First-stage output, VX |
+|---:|---:|
+| −1 mV | 443.2524 mV |
+| 0 mV | 423.3475 mV |
+| +1 mV | 403.7649 mV |
+
+The central finite-difference estimate is:
+
+`A1 ≈ (403.7649 − 443.2524) / (1 − (−1)) = −19.74375 V/V`
+
+This corresponds to approximately **25.91 dB in magnitude**. The negative sign shows that VX falls as VDIFF increases for this input convention. At balance, the branch-current magnitudes were approximately **2.27 µA each**.
+
+### Connection to the bridge application
+
+The bridge presents two inputs near 0.4 V with a small differential signal between them. This test shows how the first stage converts that difference into a larger voltage change at VX.
+
+The readings above describe the standalone baseline stage. The later bias changes alter the assembled circuit's operating point; complete-amplifier measurements will be presented separately. The next update will follow the signal through Q6 and Q7.
+
 ## What this repository will document
 
 The documentation will explain the device-sizing choices, standalone block tests, changes from the baseline circuit, complete-amplifier measurements, and the bridge demonstration. It will connect the saved simulation evidence to the reasoning behind each design choice.
 
-The original circuit study is complete. We are organizing and publishing its documentation incrementally. The updates so far cover the application, architecture, signal flow and bias current mirror. The differential input stage, second gain stage, complete-amplifier results and report will follow.
+The original circuit study is complete. We are organizing and publishing its documentation incrementally. The updates so far cover the application, architecture, signal flow, bias current mirror and differential input stage. The second gain stage, complete-amplifier results and report will follow.
 
 ## Scope and dependencies
 
