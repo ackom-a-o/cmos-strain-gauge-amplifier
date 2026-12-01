@@ -68,7 +68,7 @@ The longer mirror was less sensitive to output-voltage changes across this inter
 
 In the assembled amplifier, we increased Q5 and Q8 from **2/0.4 µm to 4/0.8 µm**. Q5's simulator-reported local output resistance increased from **361.562 kΩ to 440.901 kΩ**, about **21.9%**. This separate operating-point measurement supported using longer bias devices to reduce tail-current changes under common-mode input variations.
 
-The shared bias voltage also affects Q7 and the second-stage operating point. We will return to that interaction in the second-stage update.
+The shared bias voltage also affects Q7 and the second-stage operating point. The second-stage section below explains how we addressed that interaction.
 
 ## Differential input stage
 
@@ -100,13 +100,45 @@ This corresponds to approximately **25.91 dB in magnitude**. The negative sign s
 
 The bridge presents two inputs near 0.4 V with a small differential signal between them. This test shows how the first stage converts that difference into a larger voltage change at VX.
 
-The readings above describe the standalone baseline stage. The later bias changes alter the assembled circuit's operating point; complete-amplifier measurements will be presented separately. The next update will follow the signal through Q6 and Q7.
+The readings above describe the standalone baseline stage. The later bias changes alter the assembled circuit's operating point; complete-amplifier measurements will be presented separately. The following section follows the signal through Q6 and Q7.
+
+## Second gain stage
+
+### How Q6 and Q7 provide further gain
+
+NMOS Q6 operates as a common-source amplifier, with PMOS Q7 as its active load. The first-stage output, `VX`, drives Q6's gate. As VX rises, Q6 draws more current and the output voltage falls. This stage therefore inverts the signal again.
+
+### Standalone test and saved results
+
+We retained Q8 and the reference branch, disconnected the differential stage, and biased Q6's gate at **423.329 mV**, approximately the baseline first-stage output. The test used a **1 pF output load** and these baseline dimensions:
+
+| Device | Width | Length |
+|---|---:|---:|
+| Q6, NMOS | 8 µm | 0.4 µm |
+| Q7, PMOS | 4 µm | 0.4 µm |
+
+| Measurement | Saved result |
+|---|---:|
+| DC output | Approximately 720 mV |
+| Gain magnitude at 10 Hz | 21.8491 V/V, or 26.79 dB |
+| Phase at 10 Hz | 179.9996° |
+| Approximate −3 dB bandwidth | 1.318 MHz |
+
+The AC test used a 1 V normalization. Spectre linearizes the circuit around its DC operating point, so this source magnitude reports small-signal gain. The phase confirms a signed low-frequency gain of approximately **−21.85 V/V**.
+
+As a consistency check, `A2 ≈ −gm6 × (ro6 || ro7)`. The baseline operating-point values were `gm6 = 182.477 µS`, `ro6 = 266.686 kΩ` and `ro7 = 217.304 kΩ`. They predict approximately **−21.85 V/V**, in agreement with the saved AC result.
+
+### Interaction with the bias network
+
+Q7 shares its gate bias with Q5 and Q8. Increasing the bias-device lengths changed that shared voltage and reduced the second-stage current. We subsequently increased Q7's width from **4 µm to 5 µm**, keeping its length at **0.4 µm**, to bring the assembled output closer to mid-supply.
+
+The table describes the standalone baseline test. The next update will show the complete selected circuit and its device dimensions.
 
 ## What this repository will document
 
 The documentation will explain the device-sizing choices, standalone block tests, changes from the baseline circuit, complete-amplifier measurements, and the bridge demonstration. It will connect the saved simulation evidence to the reasoning behind each design choice.
 
-The original circuit study is complete. We are organizing and publishing its documentation incrementally. The updates so far cover the application, architecture, signal flow, bias current mirror and differential input stage. The second gain stage, complete-amplifier results and report will follow.
+The original circuit study is complete. We are organizing and publishing its documentation incrementally. The updates so far cover the application, architecture, signal flow, bias current mirror, differential input stage and second gain stage. The complete schematic, complete-amplifier results and report will follow.
 
 ## Scope and dependencies
 
