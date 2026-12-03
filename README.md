@@ -132,13 +132,46 @@ As a consistency check, `A2 ≈ −gm6 × (ro6 || ro7)`. The baseline operating-
 
 Q7 shares its gate bias with Q5 and Q8. Increasing the bias-device lengths changed that shared voltage and reduced the second-stage current. We subsequently increased Q7's width from **4 µm to 5 µm**, keeping its length at **0.4 µm**, to bring the assembled output closer to mid-supply.
 
-The table describes the standalone baseline test. The next update will show the complete selected circuit and its device dimensions.
+The table describes the standalone baseline test. The complete selected circuit and its device dimensions are shown below.
+
+## Complete schematic and device sizing
+
+![Selected eight-transistor CMOS amplifier, with transistor dimensions and testbench connections](assets/amplifier-schematic.svg)
+
+[Open the schematic at full size](assets/amplifier-schematic.svg).
+
+This is a clean redraw of the selected Cadence circuit. The input pair connects to independent sources during characterization and to the bridge midpoints during the application test. Dots mark connected wires; crossings without dots remain separate.
+
+### Reading the connections
+
+- **Q8, Q5 and Q7:** the PMOS reference mirror sets the bias currents. Q8 is diode-connected and carries the ideal 5 µA reference.
+- **Q1–Q4:** the PMOS input pair and NMOS mirror load form the first stage. Q1 receives V−, Q2 receives V+, and their amplified signal appears at VX.
+- **Q6–Q7:** the second stage takes VX at Q6's gate and produces VOUT.
+- **CC and CL:** the 1.2 pF Miller capacitor joins VX to VOUT; the 1 pF load connects VOUT to ground. Compensation and frequency-response measurements are covered in the next update.
+
+The supply is **1.1 V**. PMOS bulk terminals connect to VDD; NMOS bulk terminals connect to VSS = 0 V. Bulk connections are omitted from the symbols for readability.
+
+### Baseline and selected dimensions
+
+Each entry gives **width / length in µm**. Every transistor uses one finger and multiplier one.
+
+| Devices | Type | Baseline W/L | Selected W/L |
+|---|---|---:|---:|
+| Q1, Q2 | PMOS | 2 / 0.4 | 2 / 0.4 |
+| Q3, Q4 | NMOS | 2 / 0.4 | 2 / 0.4 |
+| Q5, Q8 | PMOS | 2 / 0.4 | 4 / 0.8 |
+| Q6 | NMOS | 8 / 0.4 | 8 / 0.4 |
+| Q7 | PMOS | 4 / 0.4 | 5 / 0.4 |
+
+Q5 and Q8 were lengthened to improve the bias source's output resistance. Q7 was widened to readjust the second-stage operating point after the shared bias voltage changed. The input pair and its load mirror retained equal dimensions within each pair.
+
+These choices were evaluated through nominal schematic simulations. The drawing records the selected connections and dimensions; physical layout and matching remain future work.
 
 ## What this repository will document
 
 The documentation will explain the device-sizing choices, standalone block tests, changes from the baseline circuit, complete-amplifier measurements, and the bridge demonstration. It will connect the saved simulation evidence to the reasoning behind each design choice.
 
-The original circuit study is complete. We are organizing and publishing its documentation incrementally. The updates so far cover the application, architecture, signal flow, bias current mirror, differential input stage and second gain stage. The complete schematic, complete-amplifier results and report will follow.
+The original circuit study is complete. We are organizing and publishing its documentation incrementally. The updates so far cover the application, signal flow, individual gain stages, bias mirror, complete schematic and selected dimensions. Compensation, complete-amplifier measurements, the bridge demonstration and the report will follow.
 
 ## Scope and dependencies
 
