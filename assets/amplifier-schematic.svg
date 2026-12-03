@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1060" viewBox="0 0 1480 1060"><rect width="100%" height="100%" fill="white"/><style>.wire{stroke:#111;stroke-width:2.6;fill:none;stroke-linejoin:round;stroke-linecap:round}text{font-family:Arial,sans-serif;fill:#111}.label{font-size:22px}.small{font-size:19px}.device{font-size:24px;font-weight:bold}.node{font-size:23px;font-weight:bold}.title{font-size:30px;font-weight:bold}.subtitle{font-size:19px;fill:#444}.note{font-size:20px}</style><text x="50" y="44" class="title" text-anchor="start">Final improved two-stage differential amplifier</text>
+<text x="50" y="74" class="subtitle" text-anchor="start">Clean redraw from verified Cadence wiring • dimensions shown as W / L • no DC operating-point annotations</text>
+<polyline points="65,120 1320,120" class="wire"/>
+<text x="1050" y="108" class="label" text-anchor="start">VDD = 1.1 V</text>
+<polyline points="65,900 1320,900" class="wire"/>
+<polyline points="220,175 220,213" class="wire"/>
+<polyline points="220,267 220,305" class="wire"/>
+<polyline points="220,213 210,213" class="wire"/>
+<polyline points="210,213 210,267" class="wire"/>
+<polyline points="210,267 220,267" class="wire"/>
+<polyline points="191,209 191,271" class="wire"/>
+<polyline points="140,240 176,240" class="wire"/>
+<circle cx="183" cy="240" r="7" class="wire"/>
+<text x="244" y="223" class="device" text-anchor="start">Q8</text>
+<text x="244" y="248" class="small" text-anchor="start">PMOS</text>
+<text x="244" y="271" class="small" text-anchor="start">4 / 0.8 µm</text>
+<polyline points="650,175 650,213" class="wire"/>
+<polyline points="650,267 650,305" class="wire"/>
+<polyline points="650,213 640,213" class="wire"/>
+<polyline points="640,213 640,267" class="wire"/>
+<polyline points="640,267 650,267" class="wire"/>
+<polyline points="621,209 621,271" class="wire"/>
+<polyline points="570,240 606,240" class="wire"/>
+<circle cx="613" cy="240" r="7" class="wire"/>
+<text x="674" y="223" class="device" text-anchor="start">Q5</text>
+<text x="674" y="248" class="small" text-anchor="start">PMOS</text>
+<text x="674" y="271" class="small" text-anchor="start">4 / 0.8 µm</text>
+<polyline points="1150,175 1150,213" class="wire"/>
+<polyline points="1150,267 1150,305" class="wire"/>
+<polyline points="1150,213 1140,213" class="wire"/>
+<polyline points="1140,213 1140,267" class="wire"/>
+<polyline points="1140,267 1150,267" class="wire"/>
+<polyline points="1121,209 1121,271" class="wire"/>
+<polyline points="1070,240 1106,240" class="wire"/>
+<circle cx="1113" cy="240" r="7" class="wire"/>
+<text x="1174" y="223" class="device" text-anchor="start">Q7</text>
+<text x="1174" y="248" class="small" text-anchor="start">PMOS</text>
+<text x="1174" y="271" class="small" text-anchor="start">5 / 0.4 µm</text>
+<polyline points="500,385 500,423" class="wire"/>
+<polyline points="500,477 500,515" class="wire"/>
+<polyline points="500,423 490,423" class="wire"/>
+<polyline points="490,423 490,477" class="wire"/>
+<polyline points="490,477 500,477" class="wire"/>
+<polyline points="471,419 471,481" class="wire"/>
+<polyline points="420,450 456,450" class="wire"/>
+<circle cx="463" cy="450" r="7" class="wire"/>
+<text x="524" y="433" class="device" text-anchor="start">Q1</text>
+<text x="524" y="458" class="small" text-anchor="start">PMOS</text>
+<text x="524" y="481" class="small" text-anchor="start">2 / 0.4 µm</text>
+<polyline points="800,385 800,423" class="wire"/>
+<polyline points="800,477 800,515" class="wire"/>
+<polyline points="800,423 810,423" class="wire"/>
+<polyline points="810,423 810,477" class="wire"/>
+<polyline points="810,477 800,477" class="wire"/>
+<polyline points="829,419 829,481" class="wire"/>
+<polyline points="880,450 844,450" class="wire"/>
+<circle cx="837" cy="450" r="7" class="wire"/>
+<text x="752" y="433" class="device" text-anchor="end">Q2</text>
+<text x="752" y="458" class="small" text-anchor="end">PMOS</text>
+<text x="752" y="481" class="small" text-anchor="end">2 / 0.4 µm</text>
+<polyline points="500,645 500,683" class="wire"/>
+<polyline points="500,737 500,775" class="wire"/>
+<polyline points="500,683 510,683" class="wire"/>
+<polyline points="510,683 510,737" class="wire"/>
+<polyline points="510,737 500,737" class="wire"/>
+<polyline points="529,679 529,741" class="wire"/>
+<polyline points="580,710 529,710" class="wire"/>
+<text x="452" y="693" class="device" text-anchor="end">Q3</text>
+<text x="452" y="718" class="small" text-anchor="end">NMOS</text>
+<text x="452" y="741" class="small" text-anchor="end">2 / 0.4 µm</text>
+<polyline points="800,645 800,683" class="wire"/>
+<polyline points="800,737 800,775" class="wire"/>
+<polyline points="800,683 790,683" class="wire"/>
+<polyline points="790,683 790,737" class="wire"/>
+<polyline points="790,737 800,737" class="wire"/>
+<polyline points="771,679 771,741" class="wire"/>
+<polyline points="720,710 771,710" class="wire"/>
+<text x="824" y="693" class="device" text-anchor="start">Q4</text>
+<text x="824" y="718" class="small" text-anchor="start">NMOS</text>
+<text x="824" y="741" class="small" text-anchor="start">2 / 0.4 µm</text>
+<polyline points="1150,645 1150,683" class="wire"/>
+<polyline points="1150,737 1150,775" class="wire"/>
+<polyline points="1150,683 1140,683" class="wire"/>
+<polyline points="1140,683 1140,737" class="wire"/>
+<polyline points="1140,737 1150,737" class="wire"/>
+<polyline points="1121,679 1121,741" class="wire"/>
+<polyline points="1070,710 1121,710" class="wire"/>
+<text x="1174" y="693" class="device" text-anchor="start">Q6</text>
+<text x="1174" y="718" class="small" text-anchor="start">NMOS</text>
+<text x="1174" y="741" class="small" text-anchor="start">8 / 0.4 µm</text>
+<polyline points="220,120 220,175" class="wire"/>
+<circle cx="220" cy="120" r="5" fill="#111"/>
+<polyline points="650,120 650,175" class="wire"/>
+<circle cx="650" cy="120" r="5" fill="#111"/>
+<polyline points="1150,120 1150,175" class="wire"/>
+<circle cx="1150" cy="120" r="5" fill="#111"/>
+<polyline points="140,240 140,350 220,350 220,305" class="wire"/>
+<circle cx="220" cy="350" r="5" fill="#111"/>
+<polyline points="220,350 350,350 350,330 1000,330 1000,240 1070,240" class="wire"/>
+<polyline points="570,240 540,240 540,330" class="wire"/>
+<circle cx="540" cy="330" r="5" fill="#111"/>
+<polyline points="220,540 220,569" class="wire"/>
+<circle cx="220" cy="600" r="31" class="wire"/>
+<polyline points="220,631 220,660" class="wire"/>
+<polyline points="220,583 220,617" class="wire"/>
+<polyline points="213,607 220,617 227,607" class="wire"/>
+<text x="264" y="595" class="label" text-anchor="start">IREF</text>
+<text x="264" y="621" class="small" text-anchor="start">5 µA</text>
+<polyline points="220,350 220,540" class="wire"/>
+<polyline points="220,660 220,900" class="wire"/>
+<circle cx="220" cy="900" r="5" fill="#111"/>
+<polyline points="65,540 65,569" class="wire"/>
+<circle cx="65" cy="600" r="31" class="wire"/>
+<polyline points="65,631 65,660" class="wire"/>
+<polyline points="58,588 72,588" class="wire"/>
+<polyline points="65,581 65,595" class="wire"/>
+<polyline points="58,613 72,613" class="wire"/>
+<text x="109" y="500" class="label" text-anchor="start">VSUPPLY</text>
+<text x="109" y="528" class="small" text-anchor="start">1.1 V</text>
+<polyline points="65,120 65,540" class="wire"/>
+<polyline points="65,660 65,900" class="wire"/>
+<polyline points="650,305 650,370 500,370 500,385" class="wire"/>
+<polyline points="650,370 800,370 800,385" class="wire"/>
+<circle cx="650" cy="370" r="5" fill="#111"/>
+<polyline points="500,515 500,645" class="wire"/>
+<polyline points="800,515 800,645" class="wire"/>
+<polyline points="580,710 620,710 620,590 500,590" class="wire"/>
+<circle cx="500" cy="590" r="5" fill="#111"/>
+<polyline points="620,710 720,710" class="wire"/>
+<circle cx="620" cy="710" r="5" fill="#111"/>
+<polyline points="500,775 500,900" class="wire"/>
+<circle cx="500" cy="900" r="5" fill="#111"/>
+<polyline points="800,775 800,900" class="wire"/>
+<circle cx="800" cy="900" r="5" fill="#111"/>
+<polyline points="1150,775 1150,900" class="wire"/>
+<circle cx="1150" cy="900" r="5" fill="#111"/>
+<polyline points="800,570 950,570 950,710 1070,710" class="wire"/>
+<circle cx="800" cy="570" r="5" fill="#111"/>
+<circle cx="950" cy="570" r="5" fill="#111"/>
+<text x="821" y="551" class="node" text-anchor="start">VX</text>
+<polyline points="1150,305 1150,645" class="wire"/>
+<circle cx="1150" cy="500" r="5" fill="#111"/>
+<polyline points="1150,500 1320,500" class="wire"/>
+<text x="1175" y="474" class="node" text-anchor="start">VOUT</text>
+<polyline points="1320,500 1320,565" class="wire"/>
+<polyline points="1320,565 1320,582" class="wire"/>
+<polyline points="1298,582 1342,582" class="wire"/>
+<polyline points="1298,598 1342,598" class="wire"/>
+<polyline points="1320,598 1320,615" class="wire"/>
+<text x="1352" y="595" class="small" text-anchor="start">CL = 1 pF</text>
+<polyline points="1320,615 1320,900" class="wire"/>
+<circle cx="1320" cy="900" r="5" fill="#111"/>
+<polyline points="950,570 980,570 980,500 1020,500" class="wire"/>
+<polyline points="1020,500 1032,500" class="wire"/>
+<polyline points="1032,478 1032,522" class="wire"/>
+<polyline points="1048,478 1048,522" class="wire"/>
+<polyline points="1048,500 1060,500" class="wire"/>
+<text x="1040" y="459" class="small" text-anchor="middle">CC = 1.2 pF</text>
+<polyline points="1060,500 1150,500" class="wire"/>
+<polyline points="1000,900 1000,912" class="wire"/>
+<polyline points="983,912 1017,912" class="wire"/>
+<polyline points="989,920 1011,920" class="wire"/>
+<polyline points="995,928 1005,928" class="wire"/>
+<text x="1025" y="930" class="small" text-anchor="start">VSS = 0 V</text>
+<polyline points="420,450 360,450" class="wire"/>
+<circle cx="360" cy="450" r="4" class="wire"/>
+<text x="350" y="440" class="node" text-anchor="end">V−</text>
+<polyline points="880,450 920,450" class="wire"/>
+<circle cx="920" cy="450" r="4" class="wire"/>
+<text x="925" y="440" class="node" text-anchor="start">V+</text>
+<text x="50" y="985" class="note" text-anchor="start">Input testbench: V− = VCM − VDIFF/2; V+ = VCM + VDIFF/2. Nominal VCM = 0.4 V.</text>
+<text x="50" y="1021" class="note" text-anchor="start">Bulk connections: every PMOS bulk → VDD; every NMOS bulk → VSS. gpdk045: pmos1v / nmos1v. Fingers = multiplier = 1.</text></svg>
