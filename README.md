@@ -147,7 +147,7 @@ This is a clean redraw of the selected Cadence circuit. The input pair connects 
 - **Q8, Q5 and Q7:** the PMOS reference mirror sets the bias currents. Q8 is diode-connected and carries the ideal 5 µA reference.
 - **Q1–Q4:** the PMOS input pair and NMOS mirror load form the first stage. Q1 receives V−, Q2 receives V+, and their amplified signal appears at VX.
 - **Q6–Q7:** the second stage takes VX at Q6's gate and produces VOUT.
-- **CC and CL:** the 1.2 pF Miller capacitor joins VX to VOUT; the 1 pF load connects VOUT to ground. Compensation and frequency-response measurements are covered in the next update.
+- **CC and CL:** the 1.2 pF Miller capacitor joins VX to VOUT; the 1 pF load connects VOUT to ground. Compensation and frequency-response measurements are covered below.
 
 The supply is **1.1 V**. PMOS bulk terminals connect to VDD; NMOS bulk terminals connect to VSS = 0 V. Bulk connections are omitted from the symbols for readability.
 
@@ -167,11 +167,44 @@ Q5 and Q8 were lengthened to improve the bias source's output resistance. Q7 was
 
 These choices were evaluated through nominal schematic simulations. The drawing records the selected connections and dimensions; physical layout and matching remain future work.
 
+## Compensation and frequency response
+
+### Why we added a Miller capacitor
+
+Two cascaded gain stages introduce phase shift as frequency increases. In the uncompensated baseline, the estimated phase margin at unity gain was only **5.07°**, which motivated compensation before using negative feedback.
+
+The Miller capacitor, CC, connects VX to VOUT. Its effect increases the effective capacitance at the high-resistance first-stage node, lowering the dominant pole and separating the important pole frequencies. We accepted a lower unity-gain frequency in exchange for a larger phase-margin estimate.
+
+### Comparing the saved AC measurements
+
+All four cases used a **1 pF output load**.
+
+| Circuit | CC | Unity-gain frequency | Phase-margin estimate |
+|---|---:|---:|---:|
+| Baseline, uncompensated | 0 pF | 89.49 MHz | 5.07° |
+| Baseline, compensated | 1.0 pF | 7.677 MHz | 60.20° |
+| Resized bias mirror and Q7 | 1.0 pF | 7.801 MHz | 58.41° |
+| Selected final design | 1.2 pF | 6.593 MHz | 60.61° |
+
+After resizing the bias devices and Q7, the 1 pF capacitor gave an estimated margin below our 60° target. Increasing CC to **1.2 pF** reduced the unity-gain frequency by approximately **15.5%** and raised the estimate by approximately **2.20°**.
+
+![Original final differential AC magnitude sweep with CC = 1.2 pF and CL = 1 pF](assets/final-ac-magnitude.png)
+
+*Original Cadence magnitude sweep for the selected design. Low-frequency gain is approximately 396 V/V. The crossover and phase readings used for the estimates are summarized in the table.*
+
+### Interpreting the margin
+
+We used `PM_est = 180° + phase(Ad at fu)`, where the open-loop gain magnitude reaches unity at `fu`. For the final design, the phase at **6.59287 MHz** was approximately **−119.39049°**, giving **60.60951°**.
+
+These are estimates from the open-loop voltage-gain response under the negative unity-feedback phase convention. A direct return-ratio measurement would further verify loop stability. The small margin above 60° also makes process, supply, temperature and load checks useful future work.
+
+The chosen crossover remains well above the intended **DC–100 Hz** band for slowly changing loads. Compensation therefore supports the bridge application while retaining ample small-signal speed.
+
 ## What this repository will document
 
 The documentation will explain the device-sizing choices, standalone block tests, changes from the baseline circuit, complete-amplifier measurements, and the bridge demonstration. It will connect the saved simulation evidence to the reasoning behind each design choice.
 
-The original circuit study is complete. We are organizing and publishing its documentation incrementally. The updates so far cover the application, signal flow, individual gain stages, bias mirror, complete schematic and selected dimensions. Compensation, complete-amplifier measurements, the bridge demonstration and the report will follow.
+The original circuit study is complete. We are organizing and publishing its documentation incrementally. The updates so far cover the application, signal flow, individual gain stages, bias mirror, complete schematic and selected dimensions. Compensation and frequency response are now included. Common-mode rejection, input range, power, the bridge demonstration and the report will follow.
 
 ## Scope and dependencies
 
