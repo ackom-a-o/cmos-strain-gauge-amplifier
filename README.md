@@ -200,11 +200,45 @@ These are estimates from the open-loop voltage-gain response under the negative 
 
 The chosen crossover remains well above the intended **DC–100 Hz** band for slowly changing loads. Compensation therefore supports the bridge application while retaining ample small-signal speed.
 
+## Common-mode rejection, input range and power
+
+### Separating the bridge signal from shared input changes
+
+The useful signal is the difference between the bridge midpoints. Both inputs also share a voltage near **0.4 V**. We measured differential and common-mode gains at **10 Hz**, around this DC bias, to see how strongly the amplifier responds to each.
+
+The differential AC test used opposite-phase 0.5 V sources, giving a 1 V differential normalization. The common-mode test used equal-phase 1 V sources. These amplitudes normalize the linearized small-signal analysis.
+
+| Measurement at 10 Hz | Baseline | Selected design |
+|---|---:|---:|
+| Differential gain magnitude | 52.6966 dB | 51.9628 dB |
+| Common-mode gain magnitude | −4.78098 dB | −7.3947 dB |
+| Common-mode rejection ratio | 57.4776 dB | 59.3575 dB |
+
+Using `CMRR_dB = Ad_dB − Acm_dB`, the selected design improves rejection by approximately **1.88 dB**, with a **0.73 dB** reduction in differential gain. It remains approximately **0.64 dB below our 60 dB target**.
+
+The final linear gains are **396.406 V/V** differential and **0.4268414 V/V** common-mode. At this test point, a 1 mV shared input disturbance would produce approximately **0.427 mV** at the output, equivalent to **1.08 µV** at the differential input. That is about **0.54%** of a 200 µV bridge signal. This example quantifies common-mode error; it does not establish total measurement accuracy.
+
+### Does the bridge bias fit the input range?
+
+We swept both input DC voltages together from **0 to 1.1 V**, keeping `VDIFF = 0`, and measured differential AC gain at 10 Hz. We defined the usable common-mode interval as the connected range containing 0.4 V where gain remains within **±1 dB** of its nominal value.
+
+![Original Cadence common-mode sweep showing linear and decibel differential gain](assets/final-input-common-mode-range.png)
+
+*The orange trace uses the right-hand dB axis. The yellow trace shows linear gain on the left. The cursor marks approximately 51.9626 dB at VCM = 0.4 V.*
+
+The final acceptance band is **50.9626–52.9626 dB**. Approximate cursor boundaries give **0.250–0.633 V**, compared with **0.210–0.570 V** for the baseline under the same criterion. The bridge bias of **0.4 V** sits inside the selected range, approximately 150 mV above its lower boundary and 233 mV below its upper boundary.
+
+### Quiescent amplifier power
+
+At a **1.1 V** supply, the selected circuit consumes approximately **20.56 µW**, including the ideal 5 µA reference branch. This corresponds to approximately **18.69 µA** total supply current and meets our **100 µW** amplifier budget. Baseline power was approximately **21.02 µW**.
+
+This figure covers the amplifier testbench. Bridge excitation, an ADC, a controller and power-conversion losses require their own budget. A physical implementation would also need a practical reference-current circuit. The next update will connect these measurements to the complete bridge demonstration.
+
 ## What this repository will document
 
 The documentation will explain the device-sizing choices, standalone block tests, changes from the baseline circuit, complete-amplifier measurements, and the bridge demonstration. It will connect the saved simulation evidence to the reasoning behind each design choice.
 
-The original circuit study is complete. We are organizing and publishing its documentation incrementally. The updates so far cover the application, signal flow, individual gain stages, bias mirror, complete schematic and selected dimensions. Compensation and frequency response are now included. Common-mode rejection, input range, power, the bridge demonstration and the report will follow.
+The original circuit study is complete. We are organizing and publishing its documentation incrementally. The updates so far cover the application, signal flow, individual gain stages, bias mirror, complete schematic, selected dimensions, compensation, frequency response, common-mode rejection, input range and amplifier power. The bridge demonstration and final report will follow.
 
 ## Scope and dependencies
 
