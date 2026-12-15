@@ -232,13 +232,59 @@ The final acceptance band is **50.9626–52.9626 dB**. Approximate cursor bounda
 
 At a **1.1 V** supply, the selected circuit consumes approximately **20.56 µW**, including the ideal 5 µA reference branch. This corresponds to approximately **18.69 µA** total supply current and meets our **100 µW** amplifier budget. Baseline power was approximately **21.02 µW**.
 
-This figure covers the amplifier testbench. Bridge excitation, an ADC, a controller and power-conversion losses require their own budget. A physical implementation would also need a practical reference-current circuit. The next update will connect these measurements to the complete bridge demonstration.
+This figure covers the amplifier testbench. Bridge excitation, an ADC, a controller and power-conversion losses require their own budget. A physical implementation would also need a practical reference-current circuit. The following demonstration connects these measurements to the bridge.
+
+## Bridge demonstration
+
+### Connecting resistance change to output voltage
+
+We connected the selected amplifier directly to a simulated quarter bridge, with **0.8 V excitation**, a **1.1 V amplifier supply** and a **1 pF output load**. R2–R4 are each 350 Ω; R1 represents the changing strain-gauge resistance:
+
+`R1 = 350 × (1 + dR) Ω`, where `dR = ΔR/R`.
+
+![Complete quarter-bridge and selected eight-transistor amplifier](assets/complete-bridge-and-amplifier.svg)
+
+[Open the complete schematic at full size](assets/complete-bridge-and-amplifier.svg).
+
+*Clean redraw of the simulated circuit. The R1/R2 midpoint drives Q1 (V−), and the R3/R4 midpoint drives Q2 (V+). The bridge and amplifier share ground. Dots mark connected wires; crossings without dots remain separate. PMOS bulks connect to VDD and NMOS bulks to VSS.*
+
+The ideal midpoint voltages are `V− = 0.8/(2 + dR)` and `V+ = 0.4 V`, giving:
+
+`VDIFF = V+ − V− = 0.8 × dR / [2 × (2 + dR)] ≈ 0.2 × dR V`.
+
+Increasing R1 lowers V− and increases the amplifier output. At `dR = +0.001` (**+0.1%**), the input difference is approximately **+199.9 µV**, while both inputs remain near the intended 0.4 V common-mode bias.
+
+### Saved DC sweep
+
+We swept `dR` from **−0.001 to +0.001** in steps of **0.0001**, saving 21 samples. The amplifier operated open-loop throughout this application test.
+
+| Relative resistance change | R1 | Amplifier output |
+|---:|---:|---:|
+| −0.10% | 349.65 Ω | 459.149 mV |
+| 0% | 350.00 Ω | 536.163 mV |
+| +0.10% | 350.35 Ω | 617.151 mV |
+
+![Bridge output response and deviation from the endpoint straight line](assets/bridge-response-and-linearity.png)
+
+*Plot of all 21 saved samples. The dashed line joins the two endpoint outputs; the lower panel shows each sample's deviation from that line.*
+
+The sweep produces a **158.001 mV output span**. Relative to balance, the output changes by approximately **−77.01 mV** and **+80.99 mV**. The small-signal prediction, `396.406 × 200 µV ≈ 79.28 mV`, is consistent with this response near balance.
+
+Across the saved samples, the largest deviation from the endpoint straight line is **1.991 mV**, or **1.260% of output span**, at `dR = −0.0001`. This quantifies curvature over the tested interval. Noise, drift, mismatch and calibration would also affect a physical instrument's accuracy.
+
+[Download the original Spectre sweep CSV](data/Bridge_DC_Resistance_Sweep.csv). Its X column is dimensionless `dR`; its Y column is VOUT in volts. The plot displays resistance change as a percentage and output in millivolts.
+
+### What the application demonstrates
+
+A ±0.1% resistance change generates approximately ±200 µV at the bridge output and a readily visible amplifier response. Converting that response into force or weight would require a sensor's mechanical sensitivity, digital conversion and calibration. A precision interface would normally establish a defined closed-loop gain.
+
+The balanced bridge itself consumes `0.8²/350 ≈ 1.829 mW`. Including the **20.56 µW** amplifier gives approximately **1.849 mW**, before other electronics and conversion losses. Bridge excitation therefore dominates this example's power budget.
 
 ## What this repository will document
 
 The documentation will explain the device-sizing choices, standalone block tests, changes from the baseline circuit, complete-amplifier measurements, and the bridge demonstration. It will connect the saved simulation evidence to the reasoning behind each design choice.
 
-The original circuit study is complete. We are organizing and publishing its documentation incrementally. The updates so far cover the application, signal flow, individual gain stages, bias mirror, complete schematic, selected dimensions, compensation, frequency response, common-mode rejection, input range and amplifier power. The bridge demonstration and final report will follow.
+The original circuit study is complete. We are organizing and publishing its documentation incrementally. The updates so far cover the application, signal flow, individual gain stages, bias mirror, complete schematic, selected dimensions, compensation, frequency response, common-mode rejection, input range, amplifier power and bridge demonstration. The final summary and report will follow.
 
 ## Scope and dependencies
 
