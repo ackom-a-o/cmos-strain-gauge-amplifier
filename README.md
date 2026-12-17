@@ -6,6 +6,8 @@ A transistor-level design and simulation project exploring how a low-power CMOS 
 **Institution:** JUNIA ISEN  
 **Original project:** November 2026
 
+**[Read the complete report (PDF, 10 pages)](docs/CMOS_Strain_Gauge_Amplifier_Report.pdf)** · [Final results](#final-results-and-design-assessment) · [Bridge demonstration](#bridge-demonstration)
+
 ## The application
 
 A strain gauge changes resistance when its supporting material stretches or compresses. A Wheatstone bridge converts that change into a small differential voltage, as used in load cells for weighing and force measurement.
@@ -38,7 +40,7 @@ flowchart LR
 
 The bridge produces two nearly equal midpoint voltages. The differential input stage responds to the small difference between them, and the second stage provides further amplification. The bias current mirror sets the operating currents for both stages.
 
-This signal path connects the sensor application to the amplifier architecture. The following updates will examine each circuit block and the simulations used to evaluate it.
+This signal path connects the sensor application to the amplifier architecture. The sections below examine each circuit block and the simulations used to evaluate it.
 
 ## Bias current mirror
 
@@ -100,7 +102,7 @@ This corresponds to approximately **25.91 dB in magnitude**. The negative sign s
 
 The bridge presents two inputs near 0.4 V with a small differential signal between them. This test shows how the first stage converts that difference into a larger voltage change at VX.
 
-The readings above describe the standalone baseline stage. The later bias changes alter the assembled circuit's operating point; complete-amplifier measurements will be presented separately. The following section follows the signal through Q6 and Q7.
+The readings above describe the standalone baseline stage. The later bias changes alter the assembled circuit's operating point; complete-amplifier measurements appear below. The following section follows the signal through Q6 and Q7.
 
 ## Second gain stage
 
@@ -280,11 +282,42 @@ A ±0.1% resistance change generates approximately ±200 µV at the bridge outpu
 
 The balanced bridge itself consumes `0.8²/350 ≈ 1.829 mW`. Including the **20.56 µW** amplifier gives approximately **1.849 mW**, before other electronics and conversion losses. Bridge excitation therefore dominates this example's power budget.
 
-## What this repository will document
+## Final results and design assessment
 
-The documentation will explain the device-sizing choices, standalone block tests, changes from the baseline circuit, complete-amplifier measurements, and the bridge demonstration. It will connect the saved simulation evidence to the reasoning behind each design choice.
+The selected design combines longer bias devices, a wider Q7 and 1.2 pF Miller compensation. The following nominal results summarize its performance at a **1.1 V supply**, with **VCM = 0.4 V** and a **1 pF load**, unless the test varies those conditions.
 
-The original circuit study is complete. We are organizing and publishing its documentation incrementally. The updates so far cover the application, signal flow, individual gain stages, bias mirror, complete schematic, selected dimensions, compensation, frequency response, common-mode rejection, input range, amplifier power and bridge demonstration. The final summary and report will follow.
+| Measurement | Selected result | Application assessment |
+|---|---:|---|
+| Differential gain at 10 Hz | 396.406 V/V, 51.96 dB | Above the 40 dB target |
+| CMRR at 10 Hz | 59.36 dB | Approximately 0.64 dB below the 60 dB target |
+| Gain-based common-mode range | Approximately 0.250–0.633 V | Includes the bridge's 0.4 V bias |
+| Gain-based differential input range | Approximately −0.347 to +0.877 mV | Includes the approximately ±0.200 mV bridge signal |
+| Corresponding usable output interval | Approximately 0.406–0.892 V | Contains the 0.459–0.617 V bridge sweep |
+| Quiescent amplifier power | 20.56 µW, including reference | Below the 100 µW amplifier budget |
+| Unity-gain frequency | 6.593 MHz | Well above the intended DC–100 Hz application band |
+| Phase-margin estimate | 60.61° | Slightly above the nominal 60° target |
+| Unity-follower rising overshoot | Approximately 2.98% | Measured for the 0.400–0.410 V input step |
+| Unity-follower 1% settling | Approximately 88 ns | Cursor estimate for the stated step and load |
+| Bridge output span | 158.001 mV | For a ±0.1% change in R1 |
+| Sampled endpoint nonlinearity | 1.260% of output span | From all 21 saved bridge samples |
+
+The input and output intervals use a **±1 dB local-gain criterion** at fixed common-mode bias. The report explains the numerical derivative and interpolated threshold crossings used to obtain them. The phase margin comes from open-loop voltage gain; a direct return-ratio measurement remains a useful verification step. Follower measurements use a separate negative-feedback testbench, with VOUT connected to Q1 and the input applied to Q2.
+
+### What improved, and what it cost
+
+Compared with the compensated baseline, the selected circuit improves CMRR by approximately **1.88 dB** and moves the nominal open-loop output from **0.7204 V to 0.5362 V**, closer to mid-supply. Amplifier power falls slightly, from **21.02 to 20.56 µW**.
+
+Those changes reduce differential gain by approximately **0.73 dB**, reduce unity-gain frequency from **7.677 to 6.593 MHz**, and increase the measured follower settling time from approximately **78 to 88 ns**. The summed transistor channel-area proxy increases from **9.6 to 14.8 µm²**; physical silicon area would require layout and inclusion of capacitors, routing and other structures.
+
+The main design lesson is that sizing, bias, gain, rejection, headroom and compensation interact. Evaluating the complete circuit showed which trade-offs supported the bridge application and where further improvement was needed.
+
+## Complete project report
+
+[Read or download the final report](docs/CMOS_Strain_Gauge_Amplifier_Report.pdf).
+
+The **10-page report contains 12 figures** and covers application requirements, device sizing, testbench connections, block characterization, complete-amplifier measurements, transient verification and the bridge demonstration. It includes the baseline-to-final comparison, calculation methods, references and limitations.
+
+**Authors:** Arnold Ackom ODURO and Hanz OFOSUHENE-SINTIM, JUNIA ISEN. This repository completes our ten-part publication of the original academic circuit study. The simulation results describe the stated nominal conditions; further work would establish performance across process, supply, temperature and physical implementation.
 
 ## Scope and dependencies
 
