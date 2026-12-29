@@ -2,7 +2,7 @@
 
 A transistor-level design and simulation project exploring how a low-power CMOS amplifier can read the small voltage difference produced by a strain-gauge bridge.
 
-**Authors:** Arnold Ackom ODURO and Hanz OFOSUHENE-SINTIM  
+**Authors:** [Arnold Ackom ODURO](https://github.com/ackom-a-o) and [Hanz OFOSUHENE-SINTIM](https://github.com/HanzSintim)
 **Institution:** JUNIA ISEN  
 **Original project:** November 2026
 
